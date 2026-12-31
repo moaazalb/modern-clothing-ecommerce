@@ -35,10 +35,12 @@ export async function serverFetch<T>(
   path: string,
   { params, revalidate = DEFAULT_REVALIDATE_SECONDS }: ServerFetchOptions = {},
 ): Promise<T> {
-  const baseUrl = process.env.NEXT_PUBLIC_API_URL?.replace(/\/$/, "");
+  const baseUrl = (
+    process.env.API_INTERNAL_URL || process.env.NEXT_PUBLIC_API_URL
+  )?.replace(/\/$/, "");
 
   if (!baseUrl) {
-    throw new Error("NEXT_PUBLIC_API_URL is not set.");
+    throw new Error("API_INTERNAL_URL or NEXT_PUBLIC_API_URL is not set.");
   }
 
   const search = new URLSearchParams();

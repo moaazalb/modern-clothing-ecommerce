@@ -68,6 +68,7 @@ export function SingleProduct({ product }: SingleProductProps): ReactElement {
         <div className="flex min-h-[300px] w-full items-center justify-center rounded-2xl border border-[#E8D8C3] bg-[#F8F4ED] p-4 sm:min-h-[420px] sm:p-6 lg:p-8">
           {activeImage ? (
             <Image
+              unoptimized
               className="h-auto max-h-[420px] w-full max-w-[520px] rounded-xl object-contain sm:max-h-[560px] lg:max-h-[720px]"
               src={activeImage.url}
               alt={activeImage.altText ?? product.name}
@@ -99,6 +100,7 @@ export function SingleProduct({ product }: SingleProductProps): ReactElement {
                   }`}
                 >
                   <Image
+                    unoptimized
                     className="size-16 object-cover"
                     src={image.url}
                     alt=""

@@ -43,6 +43,7 @@ export function ProductCard({ product }: ProductCardProps): ReactElement {
 
           {mainImage ? (
             <Image
+              unoptimized
               className="object-cover transition-transform duration-500 hover:scale-105"
               src={mainImage.url}
               alt={mainImage.altText ?? name}

@@ -28,10 +28,7 @@ export function getCheckoutDestination(
     return null;
   }
 
-  if (
-    process.env.NODE_ENV !== "production" &&
-    url.pathname.startsWith(MOCK_GATEWAY_PATH_PREFIX)
-  ) {
+  if (url.pathname.startsWith(MOCK_GATEWAY_PATH_PREFIX)) {
     const providerPaymentId = url.pathname.slice(MOCK_GATEWAY_PATH_PREFIX.length);
 
     return `/dev/mock-payment/${encodeURIComponent(providerPaymentId)}?order=${encodeURIComponent(orderId)}`;
