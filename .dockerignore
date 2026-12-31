@@ -1,0 +1,10 @@
+node_modules
+.next
+.git
+.continue
+.env*
+!.env.example
+coverage
+*.log
+.DS_Store
+*.tsbuildinfo

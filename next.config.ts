@@ -1,6 +1,7 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  output: "standalone",
   images: {
     // Next 16 blocks optimizing images from local IPs; only needed in development.
     dangerouslyAllowLocalIP: process.env.NODE_ENV !== "production",
@@ -8,7 +9,6 @@ const nextConfig: NextConfig = {
       {
         protocol: "http",
         hostname: "localhost",
-        port: "4000",
         pathname: "/uploads/**",
       },
     ],
