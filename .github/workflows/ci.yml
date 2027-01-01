@@ -45,6 +45,9 @@ jobs:
     if: github.event_name == 'push' || github.base_ref == 'main'
     needs: [quality, gitleaks, sonar]
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
     steps:
       - uses: actions/checkout@v6
       - run: docker build --target runner --build-arg NEXT_PUBLIC_API_URL=/api -t store:ci .
